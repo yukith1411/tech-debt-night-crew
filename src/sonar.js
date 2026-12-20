@@ -26,7 +26,8 @@ export async function verifyIssue(sonarUrl, issueKey, token) {
   });
 
   if (!response.ok) {
-    throw new Error(`SonarQube API error: ${response.statusText}`);
+    const body = await response.text();
+    throw new Error(`SonarQube API error: ${response.status} ${response.statusText} - ${body}`);
   }
 
   const data = await response.json();
