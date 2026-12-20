@@ -76,22 +76,19 @@ async function main() {
   });
 
   const maxCycles = 144; // 24 hours at 10-minute intervals
-  let cycle = 0;
-
-  while (running && cycle < maxCycles) {
-    cycle++;
+  for (let cycle = 0; cycle < maxCycles; cycle++) {
+    if (!running) break;
     try {
       await runCycle();
     } catch (err) {
       log(`Cycle error: ${err.message}`);
     }
-    if (running && cycle < maxCycles) {
+    if (running && cycle + 1 < maxCycles) {
       log(`Sleeping for ${POLL_INTERVAL_MS / 1000}s before next check...`);
       await sleep(POLL_INTERVAL_MS);
     }
   }
 }
-
 main().catch((err) => {
   log(`Fatal error: ${err.message}`);
   process.exit(1);
