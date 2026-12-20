@@ -1,0 +1,3 @@
+[2026-12-20T06:58:56.760Z] Starting SonarQube remediation agent...
+[2026-12-20T06:58:56.764Z] Starting fresh run.
+[2026-12-20T06:58:56.766Z] Error: Failed to parse URL from undefined/api/issues/search?componentKeys=yukith1411_tech-debt-night-crew&statuses=OPEN&types=CODE_SMELL,BUG
