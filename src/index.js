@@ -75,13 +75,17 @@ async function main() {
     running = false;
   });
 
-  while (running) {
+  const maxCycles = 144; // 24 hours at 10-minute intervals
+  let cycle = 0;
+
+  while (running && cycle < maxCycles) {
+    cycle++;
     try {
       await runCycle();
     } catch (err) {
       log(`Cycle error: ${err.message}`);
     }
-    if (running) {
+    if (running && cycle < maxCycles) {
       log(`Sleeping for ${POLL_INTERVAL_MS / 1000}s before next check...`);
       await sleep(POLL_INTERVAL_MS);
     }
