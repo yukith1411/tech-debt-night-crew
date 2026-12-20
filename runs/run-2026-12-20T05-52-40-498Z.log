@@ -1,0 +1,5 @@
+[2026-12-20T05:52:40.500Z] Starting SonarQube remediation agent...
+[2026-12-20T05:52:40.503Z] Starting fresh run.
+[2026-12-20T05:52:40.504Z] Found 2 issues.
+[2026-12-20T05:52:40.516Z] Workflow finished with status: failed
+[2026-12-20T05:52:40.516Z] Failure metadata: undefined

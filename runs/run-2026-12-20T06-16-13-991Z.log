@@ -1,0 +1,6 @@
+[2026-12-20T06:16:13.993Z] Starting SonarQube remediation agent...
+[2026-12-20T06:16:13.997Z] Starting fresh run.
+[2026-12-20T06:16:13.998Z] Found 2 issues.
+[2026-12-20T06:16:13.998Z] Starting workflow run...
+[2026-12-20T06:16:14.045Z] Workflow finished with status: failed
+[2026-12-20T06:16:14.045Z] Step remediate failed: undefined
