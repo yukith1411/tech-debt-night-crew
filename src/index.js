@@ -69,14 +69,22 @@ async function runCycle() {
 async function main() {
   log(`Starting SonarQube remediation agent (poll interval: ${POLL_INTERVAL_MS / 1000}s)...`);
 
-  while (true) {
+  let running = true;
+  process.on('SIGINT', () => {
+    log('Stopping agent...');
+    running = false;
+  });
+
+  while (running) {
     try {
       await runCycle();
     } catch (err) {
       log(`Cycle error: ${err.message}`);
     }
-    log(`Sleeping for ${POLL_INTERVAL_MS / 1000}s before next check...`);
-    await sleep(POLL_INTERVAL_MS);
+    if (running) {
+      log(`Sleeping for ${POLL_INTERVAL_MS / 1000}s before next check...`);
+      await sleep(POLL_INTERVAL_MS);
+    }
   }
 }
 
