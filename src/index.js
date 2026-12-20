@@ -12,7 +12,13 @@ const log = logger(dir);
 async function main() {
   log('Starting SonarQube remediation agent...');
   
-  const provider = scriptedModel({ id: 'gemini-3.1-flash-lite', turns: [() => ({ content: 'done' })] });
+  const provider = scriptedModel({
+  id: 'gemini-3.1-flash-lite',
+  turns: [
+    () => ({ content: 'Selected issue for remediation.' }),
+    () => ({ content: 'Remediation complete.' })
+  ]
+});
   const providers = new ProviderRegistry().register(provider);
   
   // Try passing the agent directly in the runner options (instead of using the Agents list)
@@ -30,7 +36,7 @@ async function main() {
     log(`Resumed workflow status: ${result.status}`);
   } else {
     log('Starting fresh run.');
-    const issuesList = await fetchIssues(process.env.SONAR_URL, process.env.PROJECT_KEY);
+    const issuesList = await fetchIssues(process.env.SONAR_URL, process.env.PROJECT_KEY, process.env.SONAR_TOKEN);
     log(`Found ${issuesList.length} issues.`);
     
     // The agentStep uses agentId. The runner needs the agents.
